@@ -21,4 +21,5 @@ def guardar_parquet(df: pd.DataFrame, ruta: Path) -> Path:
     if comprobacion.shape != df.shape:
         raise ValueError("El Parquet guardado no coincide con los datos procesados.")
     logger.info("Guardado %s (%d filas, %.1f KB)", ruta.name, len(df), ruta.stat().st_size / 1024)
+    
     return ruta

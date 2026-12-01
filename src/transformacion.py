@@ -10,7 +10,8 @@ COLUMNAS_NUMERICAS = ["tenure", "monthly_charges", "total_charges"]
 
 
 def normalizar_nombres_columnas(df: pd.DataFrame) -> pd.DataFrame:
-    """customerID -> customer_id, MonthlyCharges -> monthly_charges, StreamingTV -> streaming_tv."""
+    # customerID -> customer_id, MonthlyCharges -> monthly_charges, StreamingTV -> streaming_tv.
+    
     def a_snake_case(nombre: str) -> str:
         nombre = re.sub(r"[\s\-]+", "_", nombre.strip())
         nombre = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", nombre)

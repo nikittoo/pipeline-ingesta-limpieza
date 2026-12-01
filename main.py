@@ -29,16 +29,16 @@ def main() -> int: #Funcion que devuelve un entero, siendo 0 el que sale correct
     
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s") #mensaje de log, nivel de detalle y formato del mensaje 
     
-    args = parsear_argumentos() #aca se guardan los argumentos de entrada y salida, que se pasan a las funciones de extraccion, transformacion y carga.
+    rutaAcceso = parsear_argumentos() #aca se guardan los argumentos de entrada y salida, que se pasan a las funciones de extraccion, transformacion y carga.
     # args.input: ruta del csv de entrada
     # args.output: ruta del parquet de salida
     
-    logging.info(f"Entrada: {args.input}, Salida: {args.output}")
+    logging.info(f"Entrada: {rutaAcceso.input}, Salida: {rutaAcceso.output}") #Linea que imprime las rutas
     
     try:
-        df = leer_csv(args.input)          # 1. Extracción
-        df = limpiar_datos(df)             # 2. Transformación
-        guardar_parquet(df, args.output)   # 3. Carga
+        df = leer_csv(rutaAcceso.input)          # 1. extraccion, se guarda con un dataframe de pandas
+        df = limpiar_datos(df)                   # 2. Transformación
+        guardar_parquet(df, rutaAcceso.output)   # 3. Carga
     except (FileNotFoundError, ValueError) as error:
         logging.error(error)
         return 1
